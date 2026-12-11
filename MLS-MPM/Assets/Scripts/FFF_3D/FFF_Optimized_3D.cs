@@ -427,6 +427,9 @@ public class FFF_Optimized_3D : MonoBehaviour
                     }
                 }
             }
+            // TODO how much of this is actually necessary? go through the linear algebra
+            // is the trace thing even correct, and is it needed for the non-newtonian stress? 
+            // figure out which part is actually the constitutive model.
             double volume = MathUtils_3D.ComputeVolume(p.GetMass(), density);
             double3x3 strain = p.GetC();
             double trace = MathUtils_3D.ComputeTrace(strain);
@@ -437,6 +440,7 @@ public class FFF_Optimized_3D : MonoBehaviour
             double restDensity = 4;
             int eosPower = 4;
             double3x3 stressToUse;
+            // TODO research and verify these numerical values
             double tauY = 2.0; // Range: 0.5 to 2.0. Higher is more solid-like
             double K = 0.5; // Range: 0.05 to 0.5. Higher is more viscous 
             double n = 0.3; // Range: 0.3 to 0.5 -- it's just shear-thinning
